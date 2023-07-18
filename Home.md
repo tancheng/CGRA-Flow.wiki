@@ -31,6 +31,14 @@ While(1){
 }
 
 ```
+More details about the functions called internally:
+[constructMRRG()](https://github.com/tancheng/CGRA-Flow/wiki/From-.cpp-to-Data-Flow-Graph-(DFG)#kernelcpp)
+
+[caculateCost()](https://github.com/tancheng/CGRA-Flow/wiki/From-.cpp-to-Data-Flow-Graph-(DFG)#kernelcpp)
+
+[getPathWithMinCostAndConstraints()](https://github.com/tancheng/CGRA-Flow/wiki/From-.cpp-to-Data-Flow-Graph-(DFG)#kernelcpp)
+
+[schedule()](https://github.com/tancheng/CGRA-Flow/wiki/From-.cpp-to-Data-Flow-Graph-(DFG)#kernelcpp)
 
 # CGRA Timing
 sss
