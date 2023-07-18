@@ -42,7 +42,7 @@ More details about the functions called internally:
 [schedule()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#schedule)
 
 # CGRA Architecture & Timing
-The details of the CGRA architecture is firstly introduced, followed by a concrete timing analysis of the operation 'multiplication'
+The details of the CGRA architecture is firstly introduced, followed by the timing analysis of a concrete operation 'multiplication'
 
 [CGRA Architecture](https://github.com/tancheng/CGRA-Flow/wiki/CGRA-Timing#cgra-architecture)
 
