@@ -44,3 +44,7 @@ More details about the functions called internally:
 # CGRA Timing
 The details of the CGRA architecture is firstly introduced, followed by a concrete timing analysis of the operation 'multiplication'
 
+[CGRA Architecture](https://github.com/tancheng/CGRA-Flow/wiki/CGRA-Timing#cgra-architecture)
+
+[Multiplication Timing](https://github.com/tancheng/CGRA-Flow/wiki/CGRA-Timing#cgra-architecture)
+
