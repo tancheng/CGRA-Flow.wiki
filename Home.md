@@ -46,5 +46,5 @@ The details of the CGRA architecture is firstly introduced, followed by a concre
 
 [CGRA Architecture](https://github.com/tancheng/CGRA-Flow/wiki/CGRA-Timing#cgra-architecture)
 
-[Multiplication Timing](https://github.com/tancheng/CGRA-Flow/wiki/CGRA-Timing#cgra-architecture)
+[Multiplication Timing](https://github.com/tancheng/CGRA-Flow/wiki/CGRA-Timing#mutiplication-timing)
 
