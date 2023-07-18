@@ -39,7 +39,7 @@ More details about the functions called internally:
 
 [getPathWithMinCostAndConstraints()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#getpathwithmincostandconstraints)
 
-[schedule()](https://github.com/tancheng/CGRA-Flow/wiki/From-.cpp-to-Data-Flow-Graph-(DFG)#kernelcpp)
+[schedule()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#schedule)
 
 # CGRA Timing
 sss
