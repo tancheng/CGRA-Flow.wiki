@@ -32,7 +32,8 @@ While(1){
 
 ```
 More details about the functions called internally:
-[constructMRRG()](https://github.com/tancheng/CGRA-Flow/wiki/From-.cpp-to-Data-Flow-Graph-(DFG)#kernelcpp)
+
+[constructMRRG()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#constructmrrg)
 
 [caculateCost()](https://github.com/tancheng/CGRA-Flow/wiki/From-.cpp-to-Data-Flow-Graph-(DFG)#kernelcpp)
 
