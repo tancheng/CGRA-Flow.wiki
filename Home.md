@@ -37,7 +37,7 @@ More details about the functions called internally:
 
 [caculateCost()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#calculatecost)
 
-[getPathWithMinCostAndConstraints()](https://github.com/tancheng/CGRA-Flow/wiki/From-.cpp-to-Data-Flow-Graph-(DFG)#kernelcpp)
+[getPathWithMinCostAndConstraints()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#getpathwithmincostandconstraints)
 
 [schedule()](https://github.com/tancheng/CGRA-Flow/wiki/From-.cpp-to-Data-Flow-Graph-(DFG)#kernelcpp)
 
