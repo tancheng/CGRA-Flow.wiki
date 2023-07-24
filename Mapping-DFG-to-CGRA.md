@@ -31,7 +31,7 @@ This function is used for calculating the shortest path between the source Tile 
 
 Although there are actually infinite possible options fo the path, it is obvious that `MRRG Tile1 at Cycle0`->`MRRG Tile1 at Cycle1` is the optimal path with the minimum timeCost=0. 
 
-However in some complex cases, identifying the optimal path is not as easy as the example above, so the dijkstra algorithm is adopted to iteratively search the optimal path.
+However in some complex cases, identifying the optimal path is not as easy as the example above, so the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) is adopted to iteratively search the optimal path.
 
 # getPathWithMinCostAndConstraints()
 
