@@ -18,7 +18,7 @@ Generally we have 4 placement options for DFGNode `cmp`:
 
 (c) `MRRG Tile3 at Cycle1`: the result of DFGNode `add` is transfered from `MRRG Tile1 at Cycle0` to `MRRG Tile3 at Cycle1`, with timeCost = 1 
 
-(a) `MRRG Tile2 at Cycle2`: the result of DFGNode `add` is transfered from `MRRG Tile1 at Cycle0`, through `MRRG Tile2 at Cycle1`, to `MRRG Tile2 at Cycle2`, with timeCost = 2 (there is no routing fabric between Tile1 and Tile2, so an addition Tile0/Tile3 must be adopted to bridge the result of DFGNode `add`)
+(d) `MRRG Tile2 at Cycle2`: the result of DFGNode `add` is transfered from `MRRG Tile1 at Cycle0`, through `MRRG Tile0/Tile3 at Cycle1`, to `MRRG Tile2 at Cycle2`, with timeCost = 2 (there is no routing fabric between Tile1 and Tile2, so an addition Tile0/Tile3 must be adopted to bridge the result of DFGNode `add`)
 
 
 ## dijkstra_search()
