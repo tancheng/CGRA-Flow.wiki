@@ -24,10 +24,10 @@ While(1){
         flag = schedule(optimalPath) // occupy the CGRALink among the optimalPath, allocate the register for the last CGRANode of the optimalPath
     end for
 
-    if flag then
-        II += 1
-        break
-    end if
+    if flag 
+        break // mapping success
+    else
+        II += 1 // update II, repeat steps above
 }
 
 ```
