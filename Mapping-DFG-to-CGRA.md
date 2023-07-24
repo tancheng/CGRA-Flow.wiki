@@ -8,9 +8,9 @@ Explain MRRG:
 # calculateCost()
 Assume that the DFGNode `add` has been mapped to `MRRG Tile1 at Cycle0`, now the mapper is trying to determine the placement of its successor DFGNode `cmp`.
 
-<img src="https://github.com/tancheng/CGRA-Flow/assets/75010093/46c76c1e-0006-4b9d-959d-03d95f1c3e0a">
+<img src="https://github.com/tancheng/CGRA-Flow/assets/75010093/cdd8b673-f85f-4b8d-8e79-388b475bd56f">
 
-Generally we have 4 placement options for DFGNode `cmp`:
+As CGRA2x2 only has 4 Tile, so there are generally 4 placement options for DFGNode `cmp`, including Tile0, Tile1, Tile2, Tile3, whose exact cycle in MRRG is confirmed by dijkstra_search() function:
 
 (a) `MRRG Tile1 at Cycle0`: use the same Tile as its predecessor, the result of DFGNode 'add' is directly registered in Tile 1, no routing fabric is required, with timeCost = 0 
 
@@ -22,6 +22,16 @@ Generally we have 4 placement options for DFGNode `cmp`:
 
 
 ## dijkstra_search()
+This function is used for calculating the shortest path between the source Tile to destination Tile. Take placement option (a) as an example, the source node is `MRRG Tile1 at Cycle0`, the destination Tile is `MRRG Tile1 at any Cycle`, so the path might be: 
+* `MRRG Tile1 at Cycle0`->`MRRG Tile1 at Cycle1`
+* `MRRG Tile1 at Cycle0`->`MRRG Tile0 at Cycle1`->`MRRG Tile1 at Cycle2`
+* `MRRG Tile1 at Cycle0`->`MRRG Tile3 at Cycle1`->`MRRG Tile3 at Cycle2`->`MRRG Tile1 at Cycle3`
+* `MRRG Tile1 at Cycle0`->`MRRG Tile0 at Cycle1`->`MRRG Tile2 at Cycle2`->`MRRG Tile3 at Cycle3`->`MRRG Tile1 at Cycle4`
+* ......
+
+Although there are actually infinite possible options fo the path, it is obvious that `MRRG Tile1 at Cycle0`->`MRRG Tile1 at Cycle1` is the optimal path with the minimum timeCost=0. 
+
+However in some complex cases, identifying the optimal path is not as easy as the example above, so the dijkstra algorithm is adopted to iteratively search the optimal path.
 
 # getPathWithMinCostAndConstraints()
 
