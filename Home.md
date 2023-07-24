@@ -31,6 +31,14 @@ While(1){
 }
 
 ```
+
+## constructMRRG()
+Assume that a 2x2 CGRA with II=2, MRRG can be interpreted as the duplicated representation of Tile and Link resources in the CGRA along the time axis, so that the occupy status of each Tile and Link at each time cycle can be clearly reflected.
+
+Explain MRRG:
+
+<img src="https://github.com/tancheng/CGRA-Flow/assets/75010093/9f6e7dc4-237b-4640-83b9-3351d19153d8" width="1000">
+
 More details about the functions called internally:
 
 [constructMRRG()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#constructmrrg)
