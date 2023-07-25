@@ -6,6 +6,7 @@
 [Data Flow Graph (DFG)](https://github.com/tancheng/CGRA-Flow/wiki/From-.cpp-to-Data-Flow-Graph-(DFG)#data-flow-graph-dfg)
 
 # Mapping DFG to CGRA
+## heuristicMap()
 Mapper.heuristicMap() is responsible for mapping DFG to CGRA, and its pseudocode is as follows:
 ```sh
 II = Max(RecMII,ResMII)
@@ -13,12 +14,9 @@ While(1){
     constructMRRG(DFG, CGRA, II) // construct Modulo Routing Resource Graph (MRRG) according to DFG, CGRA, and current II 
 
     for each node in DFGNodes do
-        for each row in CGRA.rows do
-            for each column in CGRA.cols do
-                Tile = CGRA[row][col] // locate the Tile
-                pathWithTimeCost = caculateCost(node, Tile) // find the shortest path (time cost minimum) that mapping current DFGNode to current Tile
-                pathList.append(timeCost)
-            end for
+        for each Tile in CGRA do
+            pathWithTimeCost = caculateCost(node, Tile) // find the shortest path (time cost minimum) that mapping current DFGNode to current Tile
+            pathList.append(timeCost)
         end for
         optimalPath = getPathWithMinCostAndConstraints(pathList) // find the path with minimum time cost and other constraints
         flag = schedule(optimalPath) // occupy the CGRALink among the optimalPath, allocate the register for the last CGRANode of the optimalPath
@@ -41,7 +39,7 @@ Assume that a 2x2 CGRA with II=4, MRRG can be interpreted as the duplicated repr
 <img src="https://github.com/tancheng/CGRA-Flow/assets/75010093/9f6e7dc4-237b-4640-83b9-3351d19153d8" width="800">
 
 ## calculateCost()
-Assume that the DFGNode `add` has been mapped to `MRRG Tile1 at Cycle0`, now the mapper is trying to determine the placement of its successor DFGNode `cmp`, which is `each node` in the pesudo code above
+Assume that the DFGNode `add` has been mapped to `MRRG Tile1 at Cycle0`, now the mapper is trying to determine the placement of its successor DFGNode `cmp` on MRRG.
 
 <img src="https://github.com/tancheng/CGRA-Flow/assets/75010093/cdd8b673-f85f-4b8d-8e79-388b475bd56f">
 
@@ -55,12 +53,25 @@ As CGRA2x2 only has 4 Tile, so there are generally 4 placement options for DFGNo
 
 (d) `MRRG Tile2 at Cycle2`: the result of DFGNode `add` is transfered from `MRRG Tile1 at Cycle0`, through `MRRG Tile0/Tile3 at Cycle1`, to `MRRG Tile2 at Cycle2`, with timeCost = 2 (there is no routing fabric between Tile1 and Tile2, so an addition Tile0/Tile3 must be adopted to bridge the result of DFGNode `add`)
 
+dijkstra_search() is used for calculating the shortest path between the source Tile to destination Tile. Take placement option (a) as an example, the source node is `MRRG Tile1 at Cycle0`, the destination Tile is `MRRG Tile1 at any Cycle`, so the path might be: 
+* `MRRG Tile1 at Cycle0`->`MRRG Tile1 at Cycle1`
+* `MRRG Tile1 at Cycle0`->`MRRG Tile0 at Cycle1`->`MRRG Tile1 at Cycle2`
+* `MRRG Tile1 at Cycle0`->`MRRG Tile3 at Cycle1`->`MRRG Tile3 at Cycle2`->`MRRG Tile1 at Cycle3`
+* `MRRG Tile1 at Cycle0`->`MRRG Tile0 at Cycle1`->`MRRG Tile2 at Cycle2`->`MRRG Tile3 at Cycle3`->`MRRG Tile1 at Cycle4`
+* ......
 
-More details about the functions called internally:
+Although there are actually infinite possible options fo the path, it is obvious that `MRRG Tile1 at Cycle0`->`MRRG Tile1 at Cycle1` is the optimal path with the minimum timeCost=0. However in some complex cases, identifying the optimal path is not as easy as the example above, so the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) is adopted to iteratively search the optimal path.
 
-[constructMRRG()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#constructmrrg)
+## getPathWithMinCostAndConstraints()
+Go back to the pesudo code:
+```sh 
+for each Tile in CGRA do
+    pathWithTimeCost = caculateCost(node, Tile)
+    pathList.append(timeCost)
+end for
+```
 
-[caculateCost()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#calculatecost)
+This part of code calculate the optimal path of mapping DFGNode `cmp` to Tile0, Tile1, Tile2, Tile3, respectively, and store them in 'pathList'
 
 [getPathWithMinCostAndConstraints()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#getpathwithmincostandconstraints)
 
