@@ -41,7 +41,7 @@ Assume that a 2x2 CGRA with II=4, MRRG can be interpreted as the duplicated repr
 ## calculateCost()
 Assume that the DFGNode `add` has been mapped to `MRRG Tile1 at Cycle0`, now the mapper is trying to determine the placement of its successor DFGNode `cmp` on MRRG.
 
-<img src="https://github.com/tancheng/CGRA-Flow/assets/75010093/cdd8b673-f85f-4b8d-8e79-388b475bd56f">
+<img src="https://github.com/tancheng/CGRA-Flow/assets/75010093/cdd8b673-f85f-4b8d-8e79-388b475bd56f" width="1000">
 
 As CGRA2x2 only has 4 Tile, so there are generally 4 placement options for DFGNode `cmp`, including Tile0, Tile1, Tile2, Tile3, whose exact cycle in MRRG is confirmed by dijkstra_search() function:
 
@@ -77,7 +77,17 @@ There are many constraints that need to be concerned for each path, for example
 * If a non-memory access operation is mapped on a Tile that support the memory access operation, then a negative cost should be applied to this path. For a memory-intensive DFG, the Tile with the memory access capability should be better left for Load/Store operation.
 
 ## schedule()
-For the optimal path output by `Mapper.getPathWithMinCostAndConstraints()`, for example, `MRRG Tile1 at Cycle0`->`MRRG Tile3 at Cycle1`->`MRRG Tile2 at Cycle2`, the mapper
+For the optimal path output by `Mapper.getPathWithMinCostAndConstraints()`, for example:
+
+`MRRG Tile1 at Cycle0`->`MRRG Tile3 at Cycle1`->`MRRG Tile2 at Cycle2`
+
+In this path, the mapper uses setDFGNode() to record:
+* DFGNode `cmp` is mapped to `MRRG Tile2 at Cycle2`
+
+and, uses setDFGNode() to record:
+* The routing fabric between `MRRG Tile1 at Cycle0` and `MRRG Tile3 at Cycle1`
+* The routing fabric between `MRRG Tile3 at Cycle1` and `MRRG Tile2 at Cycle2`
+
 [schedule()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#schedule)
 
 # CGRA Architecture & Timing
