@@ -7,7 +7,7 @@
 
 # Mapping DFG to CGRA
 ## heuristicMap()
-Mapper.heuristicMap() is responsible for mapping DFG to CGRA, and its pseudocode is as follows:
+`Mapper.heuristicMap()` is responsible for mapping DFG to CGRA, and its pseudocode is as follows:
 ```sh
 II = Max(RecMII,ResMII)
 While(1){
@@ -15,8 +15,8 @@ While(1){
 
     for each node in DFGNodes do
         for each Tile in CGRA do
-            pathWithTimeCost = caculateCost(node, Tile) // find the shortest path (time cost minimum) that mapping current DFGNode to current Tile
-            pathList.append(timeCost)
+            [path, timeCost] = caculateCost(node, Tile) // find the shortest path (time cost minimum) that mapping current DFGNode to current Tile
+            pathList.append([path, timeCost])
         end for
         optimalPath = getPathWithMinCostAndConstraints(pathList) // find the path with minimum time cost and other constraints
         flag = schedule(optimalPath) // occupy the CGRALink among the optimalPath, allocate the register for the last CGRANode of the optimalPath
@@ -31,7 +31,7 @@ While(1){
 ```
 
 ## constructMRRG()
-Mapper.constructMRRG() is responsible for constructing the Modulo Routing Resource Graph (MRRG) according to DFG, CGRA, and current II
+`Mapper.constructMRRG()` is responsible for constructing the Modulo Routing Resource Graph (MRRG) according to DFG, CGRA, and current II
 Assume that a 2x2 CGRA with II=4, MRRG can be interpreted as the duplicated representation of Tile and Link resources in the CGRA along the time axis, so that the mapper can obtain te occupy status of each Tile and Link at each time cycle, the conduct the mapping process accordingly. 
 * The Tile resource includes Tile0, Tile1, Tile2, Tile3. 
 * The Link resource, or, the routing fabric, includes the bi-directional interconnect between Tile0 and Tile1, Tile0 and Tile2, Tile3 and Tile1, Tile3 and Tile2.
@@ -66,14 +66,13 @@ Although there are actually infinite possible options fo the path, it is obvious
 Go back to the pesudo code:
 ```sh 
 for each Tile in CGRA do
-    pathWithTimeCost = caculateCost(node, Tile)
-    pathList.append(timeCost)
+    [path, timeCost] = caculateCost(node, Tile)
+    pathList.append([path, timeCost])
 end for
 ```
 
-This part of code calculate the optimal path of mapping DFGNode `cmp` to Tile0, Tile1, Tile2, Tile3, respectively, and store them in 'pathList'
+This part of code calculate the optimal path of mapping DFGNode `cmp` to Tile0, Tile1, Tile2, Tile3, respectively. And together with their respective timeCost, are stored in `pathList`. `Mapper.getPathWithMinCostAndConstraints()` takes other constraints into account, calculate the overall cost for each path in `pathList`, finally output the path with the minimum cost, and pass to `Mapper.schedule()`
 
-[getPathWithMinCostAndConstraints()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#getpathwithmincostandconstraints)
 
 [schedule()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#schedule)
 
