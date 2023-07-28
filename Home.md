@@ -73,7 +73,11 @@ end for
 
 This part of code calculate the optimal path of mapping DFGNode `cmp` to Tile0, Tile1, Tile2, Tile3, respectively. And together with their respective timeCost, are stored in `pathList`. `Mapper.getPathWithMinCostAndConstraints()` takes other constraints into account, calculate the overall cost for each path in `pathList`, finally output the path with the minimum cost, and pass to `Mapper.schedule()`
 
+There are many constraints that need to be concerned for each path, for example
+* If a non-memory access operation is mapped on a Tile that support the memory access operation, then a negative cost should be applied to this path. For a memory-intensive DFG, the Tile with the memory access capability should be better left for Load/Store operation.
 
+## schedule()
+For the optimal path output by `Mapper.getPathWithMinCostAndConstraints()`, for example, `MRRG Tile1 at Cycle0`->`MRRG Tile3 at Cycle1`->`MRRG Tile2 at Cycle2`, the mapper
 [schedule()](https://github.com/tancheng/CGRA-Flow/wiki/Mapping-DFG-to-CGRA#schedule)
 
 # CGRA Architecture & Timing
